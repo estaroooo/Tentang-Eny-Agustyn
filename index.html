@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Modern - Eny Agustyn</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #060919;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Background Glow */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(140px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .blob1 {
+            width: 500px;
+            height: 500px;
+            background: #8b5cf6;
+            top: -200px;
+            left: -150px;
+        }
+        .blob2 {
+            width: 450px;
+            height: 450px;
+            background: #2563eb;
+            right: -150px;
+            bottom: -150px;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(6, 9, 25, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .logo span { color: #8b5cf6; }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #aaa;
+            font-size: 15px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: #fff;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #8b5cf6, #2563eb);
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+        }
+
+        /* Layout Utama Grid & Containers */
+        section {
+            padding: 100px 10% 60px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            color: #8b5cf6;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding-top: 140px;
+        }
+
+        .hero-text { max-width: 600px; }
+        .hero-text .badge {
+            background: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+        .hero-text h3 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+            min-height: 38px;
+        }
+        .hero-text p {
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            font-size: 15px;
+            text-align: justify; /* Mengubah teks hero menjadi rata kanan-kiri */
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+        .btn-outline {
+            padding: 10px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .social {
+            display: flex;
+            gap: 18px;
+        }
+        .social a {
+            color: #64748b;
+            font-size: 20px;
+            transition: .3s;
+        }
+        .social a:hover { color: #fff; }
+
+        /* Container Gambar Bergaya Khas Desain */
+        .hero-image-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .image-wrapper {
+            position: relative;
+            border-radius: 24px;
+            padding: 10px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(37, 99, 235, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-image-container img {
+            width: 340px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 18px;
+            background: #0f172a;
+            display: block;
+        }
+        
+        .experience-badge {
+            position: absolute;
+            bottom: -15px;
+            left: -20px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px 18px;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .experience-badge .num {
+            font-size: 22px;
+            font-weight: 700;
+            color: #8b5cf6;
+        }
+        .experience-badge .txt {
+            font-size: 10px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* About Section (3 Kolom Seimbang) */
+        .about-container {
+            display: grid;
+            grid-template-columns: 0.8fr 1.4fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .about-lottie-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255,255,255,0.01);
+            border-radius: 16px;
+            padding: 10px;
+        }
+
+        .wave-emoji {
+            display: inline-block;
+            transform-origin: 70% 70%;
+        }
+        #about:hover .wave-emoji {
+            animation: wave-animation 0.6s infinite alternate;
+        }
+        @keyframes wave-animation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(15deg); }
+        }
+
+        .about-bio p {
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 25px;
+            text-align: justify; /* Mengubah teks bio About menjadi rata kanan-kiri */
+        }
+        .about-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .detail-item .icon-box {
+            width: 42px;
+            height: 42px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b5cf6;
+        }
+        .detail-info label {
+            display: block;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .detail-info span {
+            font-size: 14px;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .skill-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid rgba(255,255,255,0.04);
+            padding: 25px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.03);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+        .skill-card i {
+            font-size: 32px;
+            color: #8b5cf6;
+        }
+        .skill-card.excel i { color: #107c41; }
+        .skill-card.word i { color: #1b5ebe; }
+        .skill-card.figma i { color: #f24e1e; }
+        .skill-card.android i { color: #3ddc84; }
+        
+        .skill-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        .skill-info p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* Projects Section */
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 35px;
+        }
+        .project-header .section-title { margin-bottom: 0; }
+        .view-all-link {
+            color: #8b5cf6;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 20px;
+            transition: .4s;
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.2);
+        }
+        .project-img-wrapper {
+            width: 100%;
+            height: 210px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            background: #0b0f19;
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+        .project-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .project-card p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            text-align: justify; /* Mengubah teks deskripsi projek menjadi rata kanan-kiri */
+        }
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .project-tags span {
+            font-size: 11px;
+            background: rgba(255,255,255,0.04);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: #94a3b8;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 50px;
+        }
+        .contact-info h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        .contact-info p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-align: justify; /* Mengubah teks ajakan kontak menjadi rata kanan-kiri */
+        }
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .contact-item i {
+            width: 45px;
+            height: 45px;
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .contact-item span {
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        input, textarea {
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #8b5cf6;
+            background: rgba(255,255,255,0.04);
+        }
+        form button {
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #8b5cf6, #2563eb);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+        }
+        form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px 10%;
+            text-align: center;
+            color: #475569;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            margin-top: 40px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 120px;
+                gap: 40px;
+            }
+            .hero-text p { text-align: center; } /* Saat mode mobile, teks hero kembali rata tengah agar estetik */
+            .about-bio p { text-align: center; } /* Saat mode mobile, teks bio kembali rata tengah */
+            .project-card p { text-align: center; }
+            .contact-info p { text-align: center; }
+            .hero-buttons, .social { justify-content: center; }
+            .experience-badge { left: 0; right: 0; margin: 0 auto; width: max-content; }
+            .about-container { grid-template-columns: 1fr; gap: 20px; }
+            .contact-container { grid-template-columns: 1fr; gap: 40px; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background decorative blur elements -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">SPICEOFLIFEES<span>.</span></div>
+        <ul>
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#" class="btn">Download CV <i class="fas fa-download" style="margin-left: 5px; font-size: 12px;"></i></a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <span class="badge">Full Stack Management</span>
+            <h1>Eny Agustyn</h1>
+            <h3 id="typing"></h3>
+            <p>
+                Management Student | Interested in Marketing Strategy, Business Development, and Leadership. Focused on turning analytical insights into strategic real-world growth.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn">Lihat Portfolio</a>
+                <a href="#contact" class="btn-outline">Hubungi Saya</a>
+            </div>
+            <div class="social">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/eny-agustyn-43206434a/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/spiceoflifees/?hl=en" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="hero-image-container">
+            <div class="image-wrapper">
+                <img src="c:\Users\HP\Downloads\Profile_Eny_Agustyn-removebg-preview.png" alt="Profile Eny">
+                <div class="experience-badge">
+                    <span class="num">2nd</span>
+                    <span class="txt">Semester<br>Student</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">Tentang Saya <span class="wave-emoji">👋</span></h2>
+        
+        <div class="glass-card about-container">
+            
+            <!-- KOLOM 1: Animasi Kucing GIF -->
+            <div class="about-lottie-container">
+                <img src="c:\Users\HP\Downloads\wired-flat-1160-cat-head-hover-pinch.gif" 
+                  alt="Animasi Kucing" 
+                  style="width: 220px; height: 220px; object-fit: contain; mix-blend-mode: multiply;">
+            </div>
+
+            <!-- KOLOM 2: Deskripsi Profil -->
+            <div class="about-bio">
+                <p>
+                    Mahasiswa Manajemen semester 2 yang memiliki minat pada bidang keuangan, administrasi, pengelolaan data, serta analisis bisnis. Terampil menggunakan Microsoft Excel untuk pengolahan dan analisis data, dengan kemampuan berpikir analitis, teliti, dan terorganisir.
+                </p>
+                <p>
+                    Memiliki kemampuan komunikasi yang baik serta mampu bekerja secara mandiri maupun dalam tim. Didukung oleh latar belakang pendidikan Rekayasa Perangkat Lunak, saya juga memiliki pemahaman di bidang teknologi dan desain digital yang menunjang kemampuan problem solving dan adaptasi di berbagai lingkungan kerja.
+                </p>
+            </div>
+
+            <!-- KOLOM 3: Detail Kontak Cepat -->
+            <div class="about-details">
+                <div class="detail-item">
+                    <div class="icon-box"><i class="fas fa-user"></i></div>
+                    <div class="detail-info">
+                        <label>Nama Lengkap</label>
+                        <span>Eny Agustyn</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="icon-box"><i class="fas fa-envelope"></i></div>
+                    <div class="detail-info">
+                        <label>Email Resmi</label>
+                        <span>enyagustyn@example.com</span>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="detail-info">
+                        <label>Lokasi</label>
+                        <span>Indonesia</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <span class="section-tag">My Skills</span>
+        <h2 class="section-title">Technologies I Work With</h2>
+        <div class="skills-grid">
+            <div class="skill-card excel">
+                <i class="fas fa-file-excel"></i>
+                <div class="skill-info">
+                    <h3>Microsoft Excel</h3>
+                    <p>Data & Analytics</p>
+                </div>
+            </div>
+            <div class="skill-card word">
+                <i class="fas fa-file-word"></i>
+                <div class="skill-info">
+                    <h3>Microsoft Word</h3>
+                    <p>Documentation</p>
+                </div>
+            </div>
+            <div class="skill-card figma">
+                <i class="fab fa-figma"></i>
+                <div class="skill-info">
+                    <h3>Figma</h3>
+                    <p>UI/UX Design</p>
+                </div>
+            </div>
+            <div class="skill-card android">
+                <i class="fab fa-android"></i>
+                <div class="skill-info">
+                    <h3>Android Studio</h3>
+                    <p>App Development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="project-header">
+            <div>
+                <span class="section-tag">My Projects</span>
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+            <a href="#" class="view-all-link">View All Projects <i class="fas fa-arrow-right" style="font-size: 11px;"></i></a>
+        </div>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="c:\Users\HP\OneDrive\Pictures\Script\Screenshots\Screenshot 2026-06-02 094858.png" alt="UI Design">
+                </div>
+                <h3>Design UI Website</h3>
+                <p>Perancangan antarmuka aplikasi web modern menggunakan figma yang mengutamakan kenyamanan pengguna.</p>
+                <div class="project-tags">
+                    <span>Figma</span>
+                    <span>UI/UX</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="c:\Users\HP\OneDrive\Pictures\Script\Screenshots\Screenshot 2026-06-02 094731.png" alt="Laporan Keuangan">
+                </div>
+                <h3>Laporan Keuangan</h3>
+                <p>Sistem pencatatan dan kalkulasi keuangan terstruktur memanfaatkan formula advance Microsoft Excel.</p>
+                <div class="project-tags">
+                    <span>Excel</span>
+                    <span>Finance</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-img-wrapper">
+                    <img src="c:\Users\HP\OneDrive\Pictures\Script\Screenshots\Screenshot 2026-06-02 101109.png" alt="Landing Page">
+                </div>
+                <h3>Landing Page Website</h3>
+                <p>Pengembangan landing page responsif berkinerja tinggi menggunakan arsitektur web modern.</p>
+                <div class="project-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="glass-card contact-container">
+            <div class="contact-info">
+                <span class="section-tag">Contact Me</span>
+                <h2>Get In Touch</h2>
+                <p>Memiliki proyek bisnis, butuh strategi marketing, atau ingin berkolaborasi? Jangan ragu hubungi saya.</p>
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>enyagustyn@example.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+62 8xx xxxx xxxx</span>
+                    </div>
+                </div>
+            </div>
+            <form>
+                <div class="form-row">
+                    <input type="text" placeholder="Nama Anda" required>
+                    <input type="email" placeholder="Email Anda" required>
+                </div>
+                <input type="text" placeholder="Subjek Pesan">
+                <textarea rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                <button type="submit">Kirim Pesan <i class="fas fa-paper-plane" style="margin-left: 8px;"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Eny Agustyn | All rights reserved.
+    </footer>
+
+    <!-- Typing Effect Script -->
+    <script>
+        const words = [
+            "Management Student",
+            "Marketing Strategist Enthusiast",
+            "Business Development",
+            "Future Leader"
+        ];
+
+        let i = 0;
+        let j = 0;
+        let currentWord = "";
+        let isDeleting = false;
+
+        function type(){
+            currentWord = words[i];
+
+            if(isDeleting){
+                j--;
+            } else {
+                j++;
+            }
+
+            document.getElementById("typing").textContent = currentWord.substring(0, j);
+
+            if(!isDeleting && j === currentWord.length){
+                isDeleting = true;
+                setTimeout(type, 1500);
+                return;
+            }
+
+            if(isDeleting && j === 0){
+                isDeleting = false;
+                i++;
+                if(i === words.length){
+                    i = 0;
+                }
+            }
+
+            setTimeout(type, isDeleting ? 40 : 80);
+        }
+
+        document.addEventListener("DOMContentLoaded", type);
+    </script>
+</body>
+</html>
